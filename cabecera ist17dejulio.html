@@ -1,0 +1,158 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Cabecera IST 17 de Julio</title>
+<link rel="stylesheet" href="../PUBLIC/CSS/bootstrap.min.css">
+
+<style>
+/* ====== COLORES INSTITUCIONALES ====== */
+:root {
+    --azul-17: #002b5c;
+    --rojo-17: #d72638;
+    --gris-texto: #333;
+    --gris-suave: #f4f4f4;
+    --hover-17: #011f44;
+}
+
+/* ====== BARRA SUPERIOR ====== */
+.topbar-17 {
+    width: 100%;
+    background: var(--azul-17);
+    color: white;
+    padding: 6px 40px;
+    font-size: 14px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.topbar-17 a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.topbar-17 a:hover {
+    opacity: 0.7;
+}
+
+/* ====== CABECERA PRINCIPAL ====== */
+.header-17 {
+    width: 100%;
+    background: #ffffff;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Segoe UI", sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+}
+
+.header-17 img {
+    height: 75px;
+}
+
+/* ====== MENÚ NAV ====== */
+.nav-17 ul {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-17 ul li a {
+    color: var(--gris-texto);
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 6px;
+    border-radius: 4px;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+/* Línea inferior animada */
+.nav-17 ul li a::after {
+    content: "";
+    width: 0%;
+    height: 3px;
+    background: var(--rojo-17);
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    transition: 0.3s;
+}
+
+.nav-17 ul li a:hover::after {
+    width: 100%;
+}
+
+.nav-17 ul li a:hover {
+    color: var(--azul-17);
+}
+
+/* ====== FLECHAS MENÚ ====== */
+.dropdown-arrow {
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px){
+    .nav-17 ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .header-17 {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ====== BARRA SUPERIOR ====== -->
+<div class="topbar-17">
+    <a href="#">Servicios</a>
+    <a href="#">Contacto</a>
+    <a href="#">Intranet</a>
+</div>
+
+<!-- ====== CABECERA PRINCIPAL ====== -->
+<header class="header-17">
+
+    <!-- LOGO -->
+    <div>
+        <img src="https://web.ist17dejulio.edu.ec/wp-content/uploads/2023/01/LOGO-IST-17J-USO-OFICIAL_H4-e1681839229940.png" alt="IST 17 de Julio">
+    </div>
+
+    <!-- MENÚ -->
+    <nav class="nav-17">
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Acerca de</a></li>
+            <li><a href="#">Oferta Académica <span class="dropdown-arrow">▼</span></a></li>
+            <li><a href="#">Biblioteca</a></li>
+            <li><a href="#">Revista TTJ</a></li>
+            <li><a href="#">Gestión Institucional <span class="dropdown-arrow">▼</span></a></li>
+            <li><a href="#">Plataformas Académicas <span class="dropdown-arrow">▼</span></a></li>
+            <li><a href="#">Más <span class="dropdown-arrow">▼</span></a></li>
+        </ul>
+    </nav>
+
+</header>
+
+</body>
+</html>
