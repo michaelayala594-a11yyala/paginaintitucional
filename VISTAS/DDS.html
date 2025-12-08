@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IST 17 de Julio: TECNOLOGÍA SUPERIOR DE DESARROLLO DE SOFTWARE</title>
+<link rel="icon" href="/PUBLIC/IMG/IconoColores.jpg" type="image/jpeg">
+<meta property="og:image" content="/PUBLIC/IMG/IconoColores.jpg">
+<link rel="stylesheet" href="../PUBLIC/CSS/bootstrap.min.css">
+
+<style>
+/* ============================================================
+   🎨 COLORES INSTITUCIONALES
+============================================================ */
+:root {
+    --azul-17: #002b5c;
+    --rojo-17: #d72638;
+    --gris-texto: #333;
+    --gris-suave: #f5f5f5;
+    --trans: 0.25s ease;
+}
+
+    /* ============================================================
+       🔵 BARRA SUPERIOR
+    ============================================================ */
+    .topbar-17 {
+        background: var(--azul-17);
+        color: white;
+        padding: 6px 20px;
+        font-size: 14px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .topbar-17 a {
+        color: white;
+        text-decoration: none;
+        transition: var(--trans);
+        position: relative;
+    }
+    .topbar-17 a::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: white;
+        transition: var(--trans);
+    }
+    .topbar-17 a:hover {
+        opacity: 1;
+    }
+    .topbar-17 a:hover::after {
+        width: 100%;
+    }
+
+    /* ============================================================
+       🏫 CABECERA PRINCIPAL
+    ============================================================ */
+    .header-17 {
+        background: #fff;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: box-shadow 0.3s ease;
+    }
+    .header-17.scrolled {
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .header-17 img {
+        max-height: 70px;
+        height: auto;
+    }
+
+    /* ============================================================
+       📌 MENÚ SUPERIOR
+    ============================================================ */
+    .nav-17 ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-17 li { position: relative; }
+
+    .nav-17 li a {
+        color: var(--gris-texto);
+        font-size: 17px;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 6px 4px;
+        position: relative;
+        transition: var(--trans);
+    }
+
+    .nav-17 li a::after {
+        content: "";
+        width: 0%;
+        height: 3px;
+        background: var(--rojo-17);
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        transition: var(--trans);
+    }
+    .nav-17 li a:hover::after { width: 100%; }
+    .nav-17 li a:hover { color: var(--azul-17); }
+
+    .dropdown-arrow {
+        font-size: 12px;
+        margin-left: 4px;
+        transition: var(--trans);
+    }
+    .menu-macro.active .dropdown-arrow {
+        transform: rotate(180deg);
+    }
+
+    /* ============================================================
+       📂 MEGA-MENÚ
+    ============================================================ */
+    .mega-menu {
+        display: none;
+        position: absolute;
+        top: 45px;
+        left: 0;
+        width: 380px;
+        background: white;
+        padding: 25px;
+        border-top: 4px solid var(--rojo-17);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        border-radius: 8px;
+        animation: fadeIn 0.3s ease;
+        z-index: 1001;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mega-column h3 {
+        font-size: 18px;
+        margin-bottom: 14px;
+        color: var(--azul-17);
+        font-weight: 700;
+        position: relative;
+    }
+    .mega-column h3::after {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 2px;
+        background: var(--rojo-17);
+        margin-top: 6px;
+    }
+
+    .mega-column a {
+        display: block;
+        padding: 6px 0;
+        font-size: 15px;
+        color: var(--gris-texto);
+        text-decoration: none;
+        transition: all 0.2s ease;
+        position: relative;
+        padding-left: 12px;
+    }
+    .mega-column a::before {
+        content: '→';
+        position: absolute;
+        left: 0;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: all 0.25s ease;
+        color: var(--rojo-17);
+    }
+    .mega-column a:hover {
+        color: var(--rojo-17);
+        padding-left: 18px;
+    }
+    .mega-column a:hover::before {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* ============================================================
+       📱 RESPONSIVE MENU
+    ============================================================ */
+    @media (max-width: 992px){
+        .header-17 {
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+            padding: 15px;
+        }
+        .nav-17 ul {
+            gap: 15px;
+        }
+        .mega-menu {
+            width: 300px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
+/* ============================================================
+   🔵 CONTENIDO ADICIONAL (CARRUSEL, CARRERAS, SEDES, SERVICIOS)
+============================================================ */
+.hero-carousel img { width: 100%; height: 480px; object-fit: cover; }
+.hero-caption {
+    position: absolute;
+    bottom: 15%;
+    left: 8%;
+    color: white;
+    max-width: 520px;
+}
+.hero-caption h2 {
+    font-size: 42px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,.5);
+}
+.hero-caption p { font-size: 18px; margin-top: 10px; }
+
+.carreras-section, .oferta, .sedes, .servicios, .noticias, .certificaciones {
+    padding: 60px 20px;
+}
+.titulo-seccion { text-align: center; font-size: 32px; font-weight: 800; color: var(--azul-17); margin-bottom: 30px; text-transform: uppercase; }
+
+.card-oferta, .card-sede, .card-servicio, .card-noticia, .card-cert {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+.card-oferta:hover, .card-sede:hover, .card-servicio:hover, .card-noticia:hover, .card-cert:hover {
+    transform: translateY(-6px);
+}
+
+/* Sección Carrera Presencial */
+.carrera-presencial {
+    background: linear-gradient(135deg, rgba(0, 43, 92, 0.7) 0%, rgba(215, 38, 56, 0.7) 100%), 
+                url('/PUBLIC/IMG/Fotos_cursos/3.1.jpg') center/cover no-repeat;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+}
+
+.carrera-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Modalidad */
+.modalidad-label {
+    background: var(--azul-17);
+    color: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 43, 92, 0.2);
+}
+
+.modalidad-text {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.4;
+    text-transform: capitalize;
+}
+
+/* Información de Carrera */
+.carrera-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.carrera-titulo {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--azul-17);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.carrera-especialidad {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--rojo-17);
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .carrera-presencial {
+        padding: 50px 20px;
+    }
+
+    .carrera-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .carrera-titulo {
+        font-size: 32px;
+    }
+
+    .carrera-especialidad {
+        font-size: 22px;
+    }
+
+    .modalidad-text {
+        font-size: 20px;
+    }
+}
+
+/* ============================================================
+   🎓 SECCIÓN PERFIL PROFESIONAL
+============================================================ */
+.perfil-profesional {
+    padding: 60px 40px;
+    background: var(--gris-suave);
+}
+
+.perfil-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.perfil-imagen img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: var(--trans);
+}
+
+.perfil-imagen img:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.perfil-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.perfil-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.perfil-icono {
+    width: 12px;
+    min-width: 12px;
+    height: 60px;
+}
+
+.perfil-icono svg {
+    width: 100%;
+    height: 100%;
+}
+
+.icon-bar {
+    fill: #242ebd;
+}
+
+.perfil-titulo h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--azul-17);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.perfil-subtitulo {
+    font-size: 14px;
+    color: var(--rojo-17);
+    font-weight: 600;
+    margin: 8px 0 0 0;
+}
+
+.perfil-descripcion p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--gris-texto);
+    margin: 0;
+    text-align: justify;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .perfil-profesional {
+        padding: 40px 20px;
+    }
+
+    .perfil-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .perfil-titulo h3 {
+        font-size: 20px;
+    }
+
+    .perfil-descripcion p {
+        font-size: 15px;
+    }
+}
+
+/* Malla Curricular - reemplazo limpio y responsivo */
+.malla-curricular {
+    padding: 48px 20px;
+    /* Fondo con combinación de dos colores (azul institucional -> rojo institucional) */
+    background: linear-gradient(135deg, var(--azul-17) 0%, var(--rojo-17) 100%);
+    color: #fff;
+    border-top: 6px solid rgba(255,255,255,0.08);
+}
+.malla-curricular .container { max-width:1200px; margin:0 auto; }
+
+.malla-header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+/* icono y título en blanco para buen contraste */
+.malla-icon svg .icon-bar { fill: #ffffff; }
+.malla-title { font-size:22px; font-weight:800; color:#ffffff; margin:0; text-transform:uppercase; }
+
+/* Las tarjetas mantienen fondo blanco para legibilidad sobre el fondo coloreado */
+.malla-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:18px; }
+.malla-card {
+    background: rgba(255,255,255,0.06); /* semi-transparente */
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(6px); /* opcional: suaviza el fondo detrás de la tarjeta */
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.malla-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+    background: rgba(255,255,255,0.09);
+}
+
+.malla-card-title { color: #ffffff; }
+.malla-list { color: rgba(255,255,255,0.92); }
+
+/* Si necesitas que algunos elementos (links, iconos) mantengan contraste */
+.malla-card a { color: rgba(255,255,255,0.95); text-decoration: underline; }
+
+@media (max-width:768px){
+    .malla-curricular { padding:28px 12px; }
+    .malla-title { font-size:18px; }
+    .malla-card { padding:14px; }
+}
+
+/* Estilos mínimos para el botón de descarga */
+.site-footer{
+  padding:24px 20px;
+  text-align:center;
+  background: linear-gradient(180deg,#f8f9fb,#f1f3f6);
+  border-top:6px solid var(--azul-17);
+}
+.footer-container{ max-width:1200px; margin:0 auto; }
+
+.download-malla{
+  display:inline-block;
+  padding:12px 22px;
+  background:var(--azul-17);
+  color:#fff;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:700;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: var(--trans);
+}
+.download-malla:hover{
+  background: #001f45;
+  transform: translateY(-2px);
+}
+
+/* FOOTER CONTACT INFO - estilos mejorados */
+.footer-contact-info{
+  margin-top:14px;
+  color: rgba(255,255,255,0.95); /* texto blanco para el fondo oscuro */
+  font-size:15px;
+  line-height:1.5;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-start;
+}
+
+/* Encabezado */
+.footer-contact-info strong{
+  display:block;
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+}
+
+/* fila con icono + texto */
+.contact-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* iconos inline */
+.contact-icon{
+  width:18px;
+  height:18px;
+  display:inline-block;
+  flex:0 0 18px;
+  opacity:0.95;
+}
+
+/* enlaces */
+.footer-contact-info a{
+  color: rgba(255,255,255,0.95);
+  text-decoration:none;
+  transition: var(--trans);
+}
+.footer-contact-info a:hover{
+  color: var(--rojo-17);
+  text-decoration:underline;
+}
+
+/* responsivo: centrar en móviles */
+@media (max-width:767px){
+  .footer-contact-info{ align-items:center; text-align:center; }
+  .contact-row{ justify-content:center; }
+}
+
+/* Agrega esta regla al final de tu <style> */
+.mega-menu.active {
+    display: block !important;
+}
+
+.menu-macro.active .mega-menu {
+    display: block;
+}
+
+/* Estilos adicionales para la sección de Ficha Técnica */
+.ficha-item {
+    background-color: #f9f9f9; /* Fondo suave */
+    border-radius: 8px; /* Bordes redondeados */
+    padding: 15px; /* Espaciado interno */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    transition: transform 0.2s; /* Transición suave */
+}
+
+.ficha-item:hover {
+    transform: translateY(-5px); /* Efecto de elevación al pasar el mouse */
+}
+
+.ficha-icon {
+    width: 64px; /* Ancho fijo para los iconos */
+    height: auto; /* Altura automática */
+}
+
+/* CTA / footer oscuro con imagen + overlay controlado por CSS */
+.site-cta {
+  position: relative;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* imagen de fondo como elemento separado para mejor control y accesibilidad */
+.site-cta .bg-image{
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: brightness(0.45) contrast(1.03);
+  transform: translateZ(0);
+  z-index: 0;
+  transition: opacity .4s ease;
+}
+
+/* overlay de color (mejor que mezclar inline) */
+.site-cta::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,10,30,0.85), rgba(0,10,30,0.9));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* contenido encima del fondo */
+.site-cta .container { position: relative; z-index: 2; }
+
+/* opción: cambiar imagen en pantallas pequeñas para ahorrar datos */
+@media (max-width: 768px){
+  .site-cta .bg-image{
+    background-image: url('https://picsum.photos/1200/600?random=6');
+  }
+}
+
+/* si quieres alternar la imagen desde el HTML con data-bg */
+.site-cta .bg-image[data-bg]{
+  background-image: none;
+}
+.site-cta .bg-image[data-bg]{
+  background-image: attr(data-bg url); /* nota: attr() para background solo funciona en algunos navegadores futuros */
+}
+
+/* alternativa práctica: usa inline style en el DIV .bg-image para establecer la URL desde el HTML */
+/* Sección Información Académica */
+.info-academica {
+  background: linear-gradient(135deg, #f8f9fb 0%, #f1f3f6 100%);
+  padding: 60px 20px;
+}
+
+.info-academica-title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--azul-17);
+  text-transform: uppercase;
+}
+
+/* Tabs Navigation */
+.tabs-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tabs-nav {
+  display: flex;
+  flex-direction: column;
+  width: 30%;
+  border-right: 1px solid #cccccc;
+}
+
+.tab-link {
+  padding: 18px 15px;
+  background: #f1f1f1;
+  border: none;
+  color: #444;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #cccccc;
+}
+
+.tab-link:last-child {
+  border-bottom: none;
+}
+
+.tab-link:hover {
+  background: #e8e8e8;
+}
+
+.tab-link.active {
+  background: #5b9bd5;
+  color: white;
+}
+
+/* Tabs Content */
+.tabs-content {
+  width: 70%;
+  padding: 30px;
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-pane p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  margin: 0;
+}
+
+.list-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-items li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 16px;
+  padding-left: 24px;
+  position: relative;
+}
+
+.list-items li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--rojo-17);
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tabs-wrapper {
+    flex-direction: column;
+  }
+
+  .tabs-nav {
+    width: 100%;
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid #cccccc;
+  }
+
+  .tab-link {
+    flex: 1;
+    border-right: 1px solid #cccccc;
+    border-bottom: none;
+    font-size: 12px;
+    padding: 12px 8px;
+  }
+
+  .tab-link:last-child {
+    border-right: none;
+  }
+
+  .tabs-content {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .info-academica-title {
+    font-size: 24px;
+  }
+}
+
+
+</style>
+
+
+</head>
+<body>
+
+<!-- 🔵 BARRA SUPERIOR -->
+<div class="topbar-17">
+    <a href="#">Servicios</a>
+    <a href="#">Transparencia</a>
+    <a href="#">Contacto</a>
+    <a href="/VISTAS/Sugerencias.html">Sugerencias</a>
+</div>
+
+<!-- 🏫 CABECERA -->
+<header class="header-17">
+    <a href="/VISTAS/index.html"><img src="/PUBLIC/IMG/logo.png" alt="IST 17 de Julio"></a>
+    <nav class="nav-17">
+        <ul>
+            <li><a href="copiacabeceraprueba.html">Inicio</a></li>
+
+            <li class="menu-macro">
+                <a class="menu-toggle" href="#">Institución <span class="dropdown-arrow">▼</span></a>
+                <div class="mega-menu">
+                    <div class="mega-column">
+                        <h3>Gestión Institucional</h3>
+                        <a href="mision-vision.html">Misión y Visión</a>
+                        <a href="historia.html">Historia</a>
+                        <a href="autoridades.html">Autoridades</a>
+                        <a href="valores.html">Valores</a>
+                    </div>
+                    <div class="mega-column">
+                        <h3>Documentos CACES</h3>
+                        <a href="pedi.html">PEDI</a>
+                        <a href="poa.html">POA</a>
+                        <a href="autoevaluacion.html">Autoevaluación</a>
+                        <a href="codigo-etica.html">Código de Ética</a>
+                        <a href="accion-afirmativa.html">Acción Afirmativa</a>
+                        <a href="rendicion-cuentas.html">Rendición de Cuentas</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="menu-macro">
+                <a class="menu-toggle" href="#">Oferta Académica <span class="dropdown-arrow">▼</span></a>
+                <div class="mega-menu">
+                    <div class="mega-column">
+                        <h3>Carreras</h3>
+                        <a href="carrera/software.html">Desarrollo de Software</a>
+                        <a href="carrera/redes.html">Redes y Telecomunicaciones</a>
+                        <a href="carrera/electricidad.html">Electricidad</a>
+                        <a href="carrera/mecanica-automotriz.html">Mecánica Automotriz</a>
+                        <a href="carrera/mecanica-industrial.html">Mecánica Industrial</a>
+                        <a href="carrera/deportes.html">Entrenamiento Deportivo</a>
+                        <a href="carrera/alimentos.html">Procesamiento de Alimentos</a>
+                        <a href="carrera/electronica.html">Electrónica</a>
+                        <a href="carrera/biotecnologia.html">Biotecnología</a>
+                        <a href="carrera/quimica.html">Química</a>
+                        <a href="carrera/aduanera.html">Control y Vigilancia Aduanera</a>
+                    </div>
+                    <div class="mega-column">
+                        <h3>Información por Carrera</h3>
+                        <a href="#">Mallas Curriculares</a>
+                        <a href="#">Resoluciones Rectorales</a>
+                        <a href="#">Docentes por Carrera</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="menu-macro">
+                <a class="menu-toggle" href="#">Profesores <span class="dropdown-arrow">▼</span></a>
+                <div class="mega-menu">
+                    <div class="mega-column">
+                        <h3>Procesos</h3>
+                        <a href="convocatorias.html">Convocatorias</a>
+                        <a href="concursos-meritos.html">Concursos de Méritos</a>
+                        <a href="resultados-seleccion.html">Resultados</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="menu-macro">
+                <a class="menu-toggle" href="#">Investigación <span class="dropdown-arrow">▼</span></a>
+                <div class="mega-menu">
+                    <div class="mega-column">
+                        <h3>I+D</h3>
+                        <a href="proyectos-investigacion.html">Proyectos</a>
+                        <a href="resultados-investigacion.html">Resultados</a>
+                        <a href="publicaciones.html">Publicaciones</a>
+                        <a href="biblioteca-digital.html">Biblioteca Digital</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="menu-macro">
+                <a class="menu-toggle" href="#">Vinculación <span class="dropdown-arrow">▼</span></a>
+                <div class="mega-menu">
+                    <div class="mega-column">
+                        <h3>Proyectos</h3>
+                        <a href="planificacion-vinculacion.html">Planificación</a>
+                        <a href="resultados-vinculacion.html">Resultados</a>
+                        <a href="beneficiarios.html">Beneficiarios</a>
+                        <a href="eventos-vinculacion.html">Difusión</a>
+                    </div>
+                </div>
+            </li>
+
+            <li><a href="bolsa-empleo.html">Bolsa de Empleo</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Sección de Modalidad y Carrera Presencial -->
+<section class="carrera-presencial" data-id="406d69b">
+    <div class="carrera-container">
+        
+        <!-- Etiqueta de Modalidad -->
+        <div class="modalidad-label">
+            <h2 class="modalidad-text">Modalidad<br>Presencial</h2>
+        </div>
+
+        <!-- Información de la Carrera -->
+        <div class="carrera-info">
+            <h1 class="carrera-titulo">TECNOLOGÍA SUPERIOR</h1>
+            <h2 class="carrera-especialidad">DESARROLLO DE SOFTWARE</h2>
+        </div>
+
+        <!-- Espacios reservados para contenido adicional -->
+        <div class="carrera-contenido"></div>
+    </div>
+</section>
+
+<!-- 🎓 SECCIÓN PERFIL PROFESIONAL -->
+<section class="perfil-profesional">
+    <div class="perfil-container">
+        
+        <!-- Columna Imagen -->
+        <div class="perfil-imagen">
+            <img src="/PUBLIC/IMG/Fotos_cursos/3.jpg" 
+                 alt="Técnico Superior en Desarrollo de Software" 
+                 loading="lazy">
+        </div>
+
+        <!-- Columna Contenido -->
+        <div class="perfil-contenido">
+            <div class="perfil-header">
+                <div class="perfil-icono">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 50">
+                        <rect class="icon-bar" width="12" height="50"/>
+                    </svg>
+                </div>
+                <div class="perfil-titulo">
+                    <h3>PERFIL PROFESIONAL</h3>
+                    <p class="perfil-subtitulo">Formación en 4 niveles</p>
+                </div>
+            </div>
+
+            <div class="perfil-descripcion">
+                <p>"Si buscas una carrera con alto impacto y grandes oportunidades de crecimiento profesional, elige Tecnología Superior en Desarrollo de Software. Hoy más que nunca, las empresas necesitan expertos capaces de crear soluciones innovadoras para los retos de la era digital. ¡Estudia con nosotros, aprende a desarrollar software y contribuye al avance tecnológico que impulsa el mundo".</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="malla-curricular" class="malla-curricular">
+    <div class="container">
+        <header class="malla-header">
+            <div class="malla-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 50" width="18" height="60" role="img" focusable="false">
+                    <rect class="icon-bar" width="12" height="50"/>
+                </svg>
+            </div>
+            <h2 class="malla-title">Malla Curricular</h2>
+        </header>
+
+        <div class="malla-grid" role="list">
+            <article class="malla-card" role="listitem" aria-labelledby="nivel-1">
+                <h3 id="nivel-1" class="malla-card-title">Primer nivel</h3>
+                <ul class="malla-list">
+                    <li>Ofimática</li>
+                    <li>Matemática Discreta</li>
+                    <li>Base de Datos</li>
+                    <li>Fundamentos de Programación</li>
+                    <li>Análisis y Diseño de Sistemas</li>
+                </ul>
+            </article>
+
+            <article class="malla-card" role="listitem" aria-labelledby="nivel-2">
+                <h3 id="nivel-2" class="malla-card-title">Segundo nivel</h3>
+                <ul class="malla-list">
+                    <li>Estadística Descriptiva</li>
+                    <li>Programación Orientada a Objetos</li>
+                    <li>Base de Datos Avanzadas</li>
+                    <li>Metodología de Desarrollo de Sistemas</li>
+                    <li>Realidad Socio Económica Cultural y Ambiental</li>
+                </ul>
+            </article>
+
+            <article class="malla-card" role="listitem" aria-labelledby="nivel-3">
+                <h3 id="nivel-3" class="malla-card-title">Tercer nivel</h3>
+                <ul class="malla-list">
+                    <li>Expresión Oral y Escrita</li>
+                    <li>Programación Web</li>
+                    <li>Programación Móvil</li>
+                    <li>Fundamentos de Redes y Telecomunicaciones</li>
+                    <li>Diseño de Interfaz</li>
+                </ul>
+            </article>
+
+            <article class="malla-card" role="listitem" aria-labelledby="nivel-4">
+                <h3 id="nivel-4" class="malla-card-title">Cuarto nivel</h3>
+                <ul class="malla-list">
+                    <li>Emprendimiento</li>
+                    <li>Programación Web Avanzada</li>
+                    <li>Proyecto de Investigación</li>
+                    <li>Métricas de Calidad del Software</li>
+                    <li>Tendencias Actuales de Desarrollo de Software</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <a class="download-malla" href="https://drive.google.com/file/u/2/d/1-EU0QS6-4MFiih6vl9UCtkijLuZYJt-f/view?usp=sharing" download target="_blank" rel="noopener">
+      Descargar malla curricular (PDF)
+    </a>
+  </div>
+</footer>
+
+<section id="ficha-tecnica" class="container py-4">
+                <div class="perfil-titulo">
+                    <h3 class="text-center mb-4">FICHA TÉCNICA DE LA CARRERA</h3>
+                </div>
+
+  <div class="row g-3">
+    <!-- Título -->
+    <div class="col-md-6 d-flex align-items-start gap-3 ficha-item">
+      <img src="/PUBLIC/IMG/IMG_FICHA/Titulo.png" alt="Título" class="ficha-icon">
+      <div>
+        <h6 class="mb-1">Título</h6>
+        <p class="mb-0 text-primary fw-semibold">Tecnólogo/a Superior en Desarrollo de Software</p>
+        <small class="text-muted">Título reconocido por el CES</small>
+      </div>
+    </div>
+
+    <!-- Jornadas -->
+    <div class="col-md-6 d-flex align-items-start gap-3 ficha-item">
+      <img src="/PUBLIC/IMG/IMG_FICHA/Horario.png" alt="Horario" class="ficha-icon">
+      <div>
+        <h6 class="mb-1">Jornadas</h6>
+        <p class="mb-0 text-primary">Matutino y Vespertino</p>
+        <small class="text-muted">08h00 a 13h00 / 13h00 a 18h00</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="col-md-6 d-flex align-items-start gap-3 ficha-item">
+      <img src="/PUBLIC/IMG/IMG_FICHA/Email.png" alt="Email" class="ficha-icon">
+      <div>
+        <h6 class="mb-1">Email</h6>
+        <p class="mb-0 text-primary">software@ist17dejulio.edu.ec</p>
+        <small class="text-muted">Correo institucional de la carrera</small>
+      </div>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="col-md-6 d-flex align-items-start gap-3 ficha-item">
+      <img src="/PUBLIC/IMG/IMG_FICHA/Contacto.png" alt="Contacto" class="ficha-icon">
+      <div>
+        <h6 class="mb-1">Teléfono</h6>
+        <p class="mb-0">
+          <a href="https://wa.me/5930960602369" target="_blank" rel="noopener" class="text-decoration-none text-primary">0960602369</a>
+        </p>
+        <small class="text-muted">Coordinación de Carrera</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info-academica" class="info-academica py-5">
+  <div class="container">
+    <h2 class="info-academica-title mb-5">INFORMACIÓN ACADÉMICA</h2>
+    
+    <div class="tabs-wrapper">
+      <!-- Tabs Navigation -->
+      <div class="tabs-nav">
+        <button class="tab-link active" data-tab="ingreso">
+          PERFIL DE INGRESO
+        </button>
+        <button class="tab-link" data-tab="egreso">
+          PERFIL DE EGRESO
+        </button>
+        <button class="tab-link" data-tab="laboral">
+          CAMPO LABORAL
+        </button>
+        <button class="tab-link" data-tab="posiciones">
+          POSICIONES LABORALES
+        </button>
+      </div>
+
+      <!-- Tabs Content -->
+      <div class="tabs-content">
+        <div id="ingreso" class="tab-pane active">
+          <p>El aspirante a la carrera de Tecnología Superior en Desarrollo de Software debe tener afinidad por la tecnología, curiosidad por la innovación, capacidad para identificar y resolver problemas, pensamiento lógico y una visión emprendedora orientada al desarrollo de soluciones digitales con propósito.</p>
+        </div>
+
+        <div id="egreso" class="tab-pane">
+          <p>El profesional de la carrera de Tecnología Superior en Desarrollo de Software será capaz de diseñar, desarrollar, implementar y mantener soluciones informáticas innovadoras. Además, contará con competencias para emprender proyectos propios, adaptarse a los cambios del entorno digital y trabajar de manera colaborativa en equipos multidisciplinarios, contribuyendo activamente al desarrollo tecnológico y productivo de su entorno.</p>
+        </div>
+
+        <div id="laboral" class="tab-pane">
+          <ul class="list-items">
+            <li>Desarrollo de aplicaciones: Creación, mantenimiento y mejora de software para escritorio, web y dispositivos móviles.</li>
+            <li>Diseño y administración de bases de datos: Modelado, implementación y gestión de sistemas de información.</li>
+            <li>Soporte técnico y mantenimiento de sistemas: Instalación, configuración y reparación de software, hardware.</li>
+            <li>Gestión de proyectos tecnológicos: Planificación, ejecución y supervisión de proyectos de software.</li>
+            <li>Consultoría tecnológica: Asesoría en implementación de soluciones informáticas para empresas públicas y privadas.</li>
+            <li>Educación y capacitación: Formación de nuevos profesionales en programación, bases de datos.</li>
+            <li>Emprender proyectos tecnológicos propios, desde la concepción de ideas innovadoras hasta su implementación.</li>
+          </ul>
+        </div>
+
+        <div id="posiciones" class="tab-pane">
+          <ul class="list-items">
+            <li>Desarrollador de software: Crea programas, aplicaciones y sistemas para diferentes dispositivos.</li>
+            <li>Programador web: Diseña y construye sitios web, desde el diseño hasta su publicación.</li>
+            <li>Desarrollador de aplicaciones móviles: Hace apps para teléfonos móviles y tablets, como juegos, redes sociales o herramientas de trabajo.</li>
+            <li>Soporte técnico o mantenimiento de sistemas: Ayuda a resolver problemas con computadoras o programas en empresas.</li>
+            <li>Administrador de bases de datos: Organiza y cuida la información digital de una empresa, como datos de clientes o productos.</li>
+            <li>Consultor tecnológico: Da consejos a empresas sobre cómo usar mejor la tecnología para mejorar su trabajo.</li>
+            <li>Diseñador de interfaces (UI/UX): Se enfoca en que los programas y apps sean fáciles de usar y agradables para los usuarios.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 🌟 ¿LISTO PARA EMPEZAR? (Call to Action Final) -->
+<section class="bg-dark text-white py-5" style="background: linear-gradient(rgba(0, 10, 30, 0.8), rgba(0, 10, 30, 0.9)), url('/PUBLIC/IMG/MATRIZ_URCUQUÍ/1.jpg') center/cover no-repeat;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-4 mb-4 mb-md-0 text-center text-md-start">
+            <img src="/PUBLIC/IMG/logo2.png" alt="IST 17 de Julio" width="300" class="mb-3">   
+                <p class="mb-3">Únete a nosotros en este viaje de aprendizaje y descubre cómo la práctica puede transformar tu educación y tu futuro.</p>
+                <div class="d-flex justify-content-center justify-content-md-start gap-3">
+                    <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="https://wa.me/593981212881" class="text-white fs-4"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="col-md-8 text-center text-md-start">
+                <h2 class="fw-bold display-6">Instituto Superior Tecnológico "17 de Julio"</h2>
+                <p class="lead">Formamos profesionales técnicos y tecnológicos con pensamiento crítico, innovación y responsabilidad social.</p>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5 class="text-white">Accesos Rápidos</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="bolsa-empleo.html" class="text-white"><i class="bi bi-chevron-right me-1"></i> Bolsa de Empleo</a></li>
+                            <li><a href="admisiones.html" class="text-white"><i class="bi bi-chevron-right me-1"></i> Admisiones</a></li>
+                            <li><a href="#oferta" class="text-white"><i class="bi bi-chevron-right me-1"></i> Oferta Académica</a></li>
+                            <li><a href="biblioteca-digital.html" class="text-white"><i class="bi bi-chevron-right me-1"></i> Biblioteca Digital</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-white">Más Información</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="cursos.html" class="text-white"><i class="bi bi-chevron-right me-1"></i> Cursos Libres</a></li>
+                            <li><a href="nosotros.html" class="text-white"><i class="bi bi-chevron-right me-1"></i> Nosotros</a></li>
+                            <li><a href="contacto.html" class="text-white"><i class="bi bi-chevron-right me-1"></i> Contáctanos</a></li>
+                            <li><a href="noticias.html" class="text-white"><i class="bi bi-chevron-right me-1"></i> Noticias</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <address class="footer-contact-info" aria-label="Información de contacto">
+            <strong>Información</strong>
+
+                <div class="contact-row">
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                            <path d="M4 6h16v12H4z" fill="rgba(255,255,255,0.06)"></path>
+                            <path d="M22 6l-10 7L2 6"></path>
+                        </svg>
+                    </span>
+                    <a href="">info@ist17dejulio.edu.ec</a>
+                </div>
+
+                <div class="contact-row">
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 3.08 4.18 2 2 0 0 1 5 2h3a2 2 0 0 1 2 1.72c.12 1.21.38 2.4.76 3.54a2 2 0 0 1-.45 2.11L9.91 10.91a16 16 0 0 0 6 6l1.54-1.47a2 2 0 0 1 2.11-.45c1.14.38 2.33.64 3.54.76A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </span>
+                    <a href="">+593-98-121-2881</a>
+                </div>
+
+                <div class="contact-row">
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                            <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </span>
+                    <span>Vía Hacienda San José, perímetro Yachay, San Miguel de Urcuquí</span>
+                </div>
+
+                <div class="contact-row">
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M2 12h20"></path>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </span>
+                    <a href="https://www.ist17dejulio.edu.ec" target="_blank" rel="noopener">www.ist17dejulio.edu.ec</a>
+                </div>
+            </address>
+        </div>
+    </div>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../VISTAS/JS/cabecera-ist17dejulio.js"></script>
+<script>
+// Script para los tabs
+document.querySelectorAll('.tab-link').forEach(button => {
+  button.addEventListener('click', () => {
+    const tabName = button.getAttribute('data-tab');
+    
+    // Remover clases activas
+    document.querySelectorAll('.tab-link').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    
+    // Agregar clase activa
+    button.classList.add('active');
+    document.getElementById(tabName).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
